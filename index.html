@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubem Mota | Executivo Hunter B2B - Suljett</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sjBlue: '#0A4B8F',  /* Azul Suljett / Industrial */
+                        sjDark: '#051A2E',  /* Azul Marinho Profundo */
+                        sjLight: '#F0F4F8', /* Fundo Claro (Cinza azulado suave) */
+                        sjAccent: '#FF6B00' /* Laranja Industrial / Contraste */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #F0F4F8; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #051A2E; }
+        ::-webkit-scrollbar-thumb { background: #0A4B8F; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF6B00; }
+
+        /* Scroll Reveal Utility Classes */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #0A4B8F, #FF6B00);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-sjAccent selection:text-white">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-sjDark/95 backdrop-blur-md border-b border-white/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-sjBlue to-sjAccent rounded-full flex items-center justify-center text-white font-bold text-xl shadow-lg">RM</div>
+                    <span class="font-bold text-white tracking-wide uppercase">Rubem Mota</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#match" class="text-gray-300 hover:text-sjAccent transition-colors text-sm font-semibold tracking-wide">O Match</a>
+                    <a href="#mercado" class="text-gray-300 hover:text-sjAccent transition-colors text-sm font-semibold tracking-wide">Foco Industrial</a>
+                    <a href="#cases" class="text-gray-300 hover:text-sjAccent transition-colors text-sm font-semibold tracking-wide">Resultados B2B</a>
+                    <a href="#plano" class="bg-sjAccent/10 text-sjAccent px-4 py-2 rounded-full border border-sjAccent/30 hover:bg-sjAccent hover:text-white transition-all text-sm font-bold shadow-[0_0_15px_rgba(255,107,0,0.3)]">Plano 90 Dias - Suljett</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-sjDark pt-16">
+        <!-- Background Blobs (Engines/Industry feel) -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-sjBlue rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-sjAccent rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center flex flex-col items-center">
+            
+            <div class="relative group cursor-pointer mb-8 mt-10">
+                <div class="absolute -inset-1 bg-gradient-to-r from-sjBlue to-sjAccent rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                <img src="foto_perfil.png" alt="Rubem Mota" onerror="this.src='https://ui-avatars.com/api/?name=Rubem+Mota&background=0A4B8F&color=fff&size=200'" class="relative w-48 h-48 rounded-full border-4 border-sjDark object-cover shadow-2xl transition-transform duration-500 group-hover:scale-105 bg-white">
+            </div>
+
+            <div class="inline-block px-5 py-2 bg-sjAccent/20 border border-sjAccent/30 text-sjAccent text-xs md:text-sm font-bold uppercase tracking-widest rounded-full mb-6 backdrop-blur-sm animate-fade-in-up">
+                Especialista em Vendas Industriais & Hunter
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-4 tracking-tight animate-fade-in-up" style="animation-delay: 0.1s;">Acelerando o B2B na <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-sjBlue to-sjAccent">Indústria 4.0</span></h1>
+            <h2 class="text-xl md:text-2xl text-gray-400 font-light mb-8 animate-fade-in-up" style="animation-delay: 0.2s;">Rubem Mota | Executivo de Contas B2B Sênior</h2>
+            
+            <p class="text-gray-300 text-lg md:text-xl max-w-3xl leading-relaxed mb-10 text-center animate-fade-in-up" style="animation-delay: 0.3s;">
+                Unindo 20 anos de experiência em Prospecção Ativa (Hunter) à precisão analítica. Focado em abrir portas em chãos de fábrica, diagnosticar necessidades de <strong>codificação e automação</strong> e garantir o crescimento da carteira da <strong class="text-white">Suljett do Brasil</strong>.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <span class="bg-white/10 px-6 py-3 rounded-lg flex items-center text-sm font-bold text-white border border-white/20 backdrop-blur-md hover:bg-white/20 transition-all cursor-default">
+                    <i class="fa-solid fa-industry text-sjAccent text-xl mr-3"></i> DNA Chão de Fábrica
+                </span>
+                <span class="bg-white/10 px-6 py-3 rounded-lg flex items-center text-sm font-bold text-white border border-white/20 backdrop-blur-md hover:bg-white/20 transition-all cursor-default">
+                    <i class="fa-solid fa-bullseye text-sjAccent text-xl mr-3"></i> Hunter & Prospecção Externa
+                </span>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex justify-center gap-6 text-2xl animate-fade-in-up" style="animation-delay: 0.5s;">
+                <a href="https://wa.me/5553999946949" target="_blank" class="text-gray-400 hover:text-sjAccent transition-transform hover:scale-110"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:rubem.mota@icloud.com" class="text-gray-400 hover:text-sjAccent transition-transform hover:scale-110"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://linkedin.com/in/rubem-mota" target="_blank" class="text-gray-400 hover:text-sjAccent transition-transform hover:scale-110"><i class="fa-brands fa-linkedin"></i></a>
+                <span class="text-gray-400 text-sm flex items-center border-l border-gray-600 pl-6 ml-2"><i class="fa-solid fa-location-dot text-sjAccent mr-2"></i> Joinville - SC</span>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 animate-bounce text-gray-500">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- O MATCH PERFEITO -->
+    <section id="match" class="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-4xl md:text-5xl font-black text-sjDark mb-4 uppercase tracking-tight">O <span class="text-sjBlue">Match</span> Perfeito</h2>
+            <p class="text-gray-600 text-xl max-w-3xl mx-auto">Por que meu perfil comercial é a engrenagem exata para tracionar as soluções da Suljett.</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+            <!-- Radar -->
+            <div class="w-full lg:w-1/2 flex items-center justify-center reveal">
+                <div class="glass-card rounded-2xl p-6 shadow-xl w-full h-[450px] relative hover:shadow-2xl transition-shadow duration-300 border-t-4 border-sjBlue">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Pontos -->
+            <div class="w-full lg:w-1/2 flex flex-col gap-6">
+                <div class="flex items-start bg-white p-6 rounded-2xl shadow-md border-l-4 border-sjAccent hover:translate-x-2 transition-transform duration-300 reveal cursor-default group">
+                    <div class="bg-orange-50 p-4 rounded-full mr-5 text-sjAccent group-hover:bg-sjAccent group-hover:text-white transition-colors duration-300 shrink-0">
+                        <i class="fa-solid fa-person-rifle text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-sjDark mb-2">Prospecção Ativa (Perfil Hunter)</h3>
+                        <p class="text-gray-600 leading-relaxed">Foco absoluto em "caçar" novas oportunidades na rua. Acostumado com rotina intensa de agenda, visitas externas e abertura de clientes B2B dentro do perfil estratégico da empresa.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start bg-white p-6 rounded-2xl shadow-md border-l-4 border-sjBlue hover:translate-x-2 transition-transform duration-300 reveal cursor-default group" style="transition-delay: 100ms;">
+                    <div class="bg-blue-50 p-4 rounded-full mr-5 text-sjBlue group-hover:bg-sjBlue group-hover:text-white transition-colors duration-300 shrink-0">
+                        <i class="fa-solid fa-comments-dollar text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-sjDark mb-2">Venda Consultiva (SPIN Selling)</h3>
+                        <p class="text-gray-600 leading-relaxed">Experiência comprovada vendendo para a indústria (ex: Cebrace). Sei investigar problemas de linha de produção, ineficiências e gargalos, posicionando equipamentos (codificadoras/inspeção) como soluções de alto ROI.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start bg-white p-6 rounded-2xl shadow-md border-l-4 border-sjDark hover:translate-x-2 transition-transform duration-300 reveal cursor-default group" style="transition-delay: 200ms;">
+                    <div class="bg-gray-100 p-4 rounded-full mr-5 text-sjDark group-hover:bg-sjDark group-hover:text-white transition-colors duration-300 shrink-0">
+                        <i class="fa-solid fa-filter text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-sjDark mb-2">Domínio de Funil & CRM</h3>
+                        <p class="text-gray-600 leading-relaxed">Registro rigoroso de informações. Alio minha formação em Ciência de Dados ao uso prático do CRM para garantir follow-up impecável, pós-venda estruturado e conversão previsível.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOCO INDUSTRIAL / MERCADO -->
+    <section id="mercado" class="py-24 bg-sjDark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tight">Raio de <span class="text-sjAccent">Ação</span></h2>
+                <p class="text-gray-300 text-xl max-w-3xl mx-auto">Posicionamento estratégico em Santa Catarina e expertise para mapear as maiores demandas de automação industrial.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Região 1 -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-8 hover:-translate-y-3 transition-transform duration-300 reveal group">
+                    <div class="text-5xl text-sjAccent mb-6 group-hover:scale-110 transition-transform origin-left"><i class="fa-solid fa-box-open"></i></div>
+                    <h3 class="text-2xl font-bold mb-3">Indústria de Embalagens e Alimentos</h3>
+                    <p class="text-gray-400 leading-relaxed">Alvos prioritários para soluções de codificação e inspeção. Conhecimento sobre as exigências de rastreabilidade (ANVISA) e como posicionar nossos detectores de metais como garantia de compliance.</p>
+                </div>
+                
+                <!-- Região 2 -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-8 hover:-translate-y-3 transition-transform duration-300 reveal group" style="transition-delay: 100ms;">
+                    <div class="text-5xl text-sjAccent mb-6 group-hover:scale-110 transition-transform origin-left"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3 class="text-2xl font-bold mb-3">Cobertura Estratégica (SC)</h3>
+                    <p class="text-gray-400 leading-relaxed">Base em Joinville (maior polo industrial de SC e forte setor metalmecânico/plástico) com total mobilidade para varrer o Norte Catarinense, Vale do Itajaí e Grande Florianópolis. Disposto a viagens constantes.</p>
+                </div>
+
+                <!-- Região 3 -->
+                <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-8 hover:-translate-y-3 transition-transform duration-300 reveal group" style="transition-delay: 200ms;">
+                    <div class="text-5xl text-sjAccent mb-6 group-hover:scale-110 transition-transform origin-left"><i class="fa-solid fa-gears"></i></div>
+                    <h3 class="text-2xl font-bold mb-3">Chão de Fábrica</h3>
+                    <p class="text-gray-400 leading-relaxed">Fluência no vocabulário industrial. Facilidade em negociar tanto com o Comprador (foco em custos) quanto com o Engenheiro de Produção (foco em OEE, setup e redução de paradas).</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="bg-gradient-to-r from-sjDark to-sjBlue rounded-3xl p-8 md:p-12 shadow-2xl reveal relative overflow-hidden flex flex-col md:flex-row justify-around items-center gap-8 border border-sjAccent/20">
+                <div class="absolute right-0 bottom-0 text-[120px] font-black opacity-5 leading-none pointer-events-none"><i class="fa-solid fa-industry"></i></div>
+                <div class="text-center relative z-10">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 shadow-sm">+20</div>
+                    <div class="text-sm uppercase tracking-widest text-blue-200 font-bold">Anos em Vendas B2B</div>
+                </div>
+                <div class="text-center relative z-10">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 shadow-sm">35%</div>
+                    <div class="text-sm uppercase tracking-widest text-blue-200 font-bold">Crescimento (Case Cebrace)</div>
+                </div>
+                <div class="text-center relative z-10">
+                    <div class="text-5xl md:text-6xl font-black text-white mb-2 shadow-sm">100%</div>
+                    <div class="text-sm uppercase tracking-widest text-blue-200 font-bold">Foco em Prospecção Ativa</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASES B2B -->
+    <section id="cases" class="py-24 px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-sjBlue/10 text-sjBlue font-bold rounded-full mb-4">
+                <i class="fa-solid fa-chart-line"></i> Comprovação de Resultados
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black text-sjDark mb-4 uppercase tracking-tight">Vivência na <span class="text-sjAccent">Indústria</span></h2>
+            <p class="text-gray-600 text-xl max-w-3xl mx-auto">Histórico de abertura de mercado e gestão de grandes volumes financeiros.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+            <!-- Case 1: CEBRACE -->
+            <div class="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-sjBlue hover:shadow-2xl transition-all duration-300 reveal group">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-3xl font-black text-sjDark leading-tight mb-2">CEBRACE <br><span class="text-gray-500 text-xl font-bold">(Indústria Vidreira)</span></h3>
+                        <p class="text-sjBlue font-bold text-sm"><i class="fa-regular fa-calendar mr-2"></i> Jan/2024 – Fev/2025 | Consultor Sênior</p>
+                    </div>
+                    <div class="text-5xl text-gray-200 group-hover:text-sjBlue/20 transition-colors"><i class="fa-solid fa-industry"></i></div>
+                </div>
+                
+                <p class="text-gray-700 leading-relaxed mb-8">Atuação comercial direta no mercado industrial (B2B), prospectando, negociando e visitando processadores do setor. Apresentação de produtos de forma consultiva, elaborando propostas técnicas/financeiras diretamente para engenheiros e donos de fábricas.</p>
+
+                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 mt-auto">
+                    <h5 class="font-bold text-sjBlue mb-2 flex items-center gap-2"><i class="fa-solid fa-arrow-trend-up text-sjAccent"></i> Resultado Entregue</h5>
+                    <p class="text-sm text-gray-700 font-semibold mb-1">Crescimento de 35% na receita da carteira sob gestão.</p>
+                    <p class="text-sm text-gray-600">Elevação do faturamento médio mensal de R$ 6 milhões para mais de <strong>R$ 8 milhões</strong>, gerando promoção para o nível Sênior em tempo recorde.</p>
+                </div>
+            </div>
+
+            <!-- Case 2: Outras -->
+            <div class="bg-white rounded-3xl p-8 md:p-10 shadow-xl border-t-8 border-sjDark hover:shadow-2xl transition-all duration-300 reveal group" style="transition-delay: 150ms;">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="text-3xl font-black text-sjDark leading-tight mb-2">GM FLEET & <br><span class="text-gray-500 text-xl font-bold">LOCALIZA B2B</span></h3>
+                        <p class="text-sjBlue font-bold text-sm"><i class="fa-regular fa-star mr-2"></i> Grandes Contas Corporativas</p>
+                    </div>
+                    <div class="text-5xl text-gray-200 group-hover:text-sjDark/20 transition-colors"><i class="fa-solid fa-briefcase"></i></div>
+                </div>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">Foco total em abertura de mercado (prospecção ativa/Hunter) para o segmento corporativo e venda de valor (TCO e eficiência operacional). Ambas exigem extrema resiliência e alta capacidade de negociação complexa.</p>
+                
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-start gap-2 text-sm text-gray-600"><i class="fa-solid fa-check text-sjAccent mt-1"></i> <strong>Na GM Fleet:</strong> Maior resultado histórico em vendas no 3º mês da regional.</li>
+                    <li class="flex items-start gap-2 text-sm text-gray-600"><i class="fa-solid fa-check text-sjAccent mt-1"></i> <strong>Na Localiza:</strong> Crescimento de 50% em volume B2B, vencedor de 5 medalhas por performance e prêmio nacional de rentabilidade.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Educação Compacta -->
+        <div class="bg-white p-8 rounded-2xl shadow-md flex flex-col md:flex-row gap-8 items-center justify-between border-l-4 border-sjAccent reveal">
+            <div>
+                <h3 class="text-xl font-bold text-sjDark mb-2"><i class="fa-solid fa-graduation-cap text-sjAccent mr-2"></i> Formação & Cursos</h3>
+                <p class="text-gray-600 text-sm">Base forte em gestão e análise de dados para otimizar o funil comercial.</p>
+            </div>
+            <div class="flex gap-4 flex-wrap">
+                <span class="px-4 py-2 bg-gray-100 text-sjDark font-semibold text-xs rounded-full">Administração (UEL)</span>
+                <span class="px-4 py-2 bg-gray-100 text-sjDark font-semibold text-xs rounded-full">Ciência de Dados (Em andamento)</span>
+                <span class="px-4 py-2 bg-sjBlue/10 text-sjBlue font-bold text-xs rounded-full">SPIN Selling Avançado B2B</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANO DE 90 DIAS -->
+    <section id="plano" class="py-24 bg-sjDark relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-sjBlue/20"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-16 reveal">
+                <div class="inline-block px-5 py-2 bg-sjAccent/20 border border-sjAccent text-sjAccent text-xs md:text-sm font-bold uppercase tracking-widest rounded-full mb-6">
+                    Estratégia de Rampa
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-4 uppercase tracking-tight">Plano <span class="text-sjAccent">90 Dias</span> - Suljett</h2>
+                <p class="text-gray-300 text-xl max-w-3xl mx-auto">Ação tática e agressiva para mapear indústrias em SC, encher o funil de prospecção e iniciar o fechamento de projetos de codificação e automação.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Fase 1 -->
+                <div class="glass-card bg-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 reveal group relative overflow-hidden border-t-4 border-gray-400">
+                    <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 group-hover:text-white/10 transition-colors">01</div>
+                    <div class="inline-block bg-gray-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">DIAS 01 - 30</div>
+                    <h3 class="font-bold text-2xl text-white mb-4">Mapeamento & Prospecção Hunter</h3>
+                    <ul class="text-gray-300 space-y-3">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjAccent mt-1"></i> Imersão técnica no portfólio Suljett (Codificadoras industriais, Detectores, etc).</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjAccent mt-1"></i> Mapeamento intensivo (Cold Call / Social Selling) de indústrias-alvo em SC e região.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjAccent mt-1"></i> Setup de rotina diária e inserção rigorosa de Leads no CRM.</li>
+                    </ul>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="glass-card bg-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 reveal group relative overflow-hidden border-t-4 border-sjBlue" style="transition-delay: 150ms;">
+                    <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 group-hover:text-sjBlue/10 transition-colors">02</div>
+                    <div class="inline-block bg-sjBlue text-white text-xs font-bold px-3 py-1 rounded-full mb-4">DIAS 31 - 60</div>
+                    <h3 class="font-bold text-2xl text-white mb-4">Venda Consultiva no Chão de Fábrica</h3>
+                    <ul class="text-gray-300 space-y-3">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjBlue mt-1"></i> Aceleração de visitas externas nas plantas industriais (SC).</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjBlue mt-1"></i> Aplicação de SPIN Selling: diagnosticar paradas de linha por falha de codificação.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjBlue mt-1"></i> Apresentação de propostas com foco em eficiência, rastreabilidade e ROI.</li>
+                    </ul>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="glass-card bg-white/5 rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 reveal group relative overflow-hidden border-t-4 border-sjAccent" style="transition-delay: 300ms;">
+                    <div class="absolute -right-4 -top-4 text-8xl font-black text-white/5 group-hover:text-sjAccent/10 transition-colors">03</div>
+                    <div class="inline-block bg-sjAccent text-white text-xs font-bold px-3 py-1 rounded-full mb-4">DIAS 61 - 90</div>
+                    <h3 class="font-bold text-2xl text-white mb-4">Fechamento & Retroalimentação</h3>
+                    <ul class="text-gray-300 space-y-3">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjAccent mt-1"></i> Acompanhamento do funil de negociação comercial até a assinatura.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjAccent mt-1"></i> Pós-venda inicial para garantir instalação/satisfação e gerar recompra (insumos).</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-angle-right text-sjAccent mt-1"></i> Previsibilidade: Funil girando automaticamente no CRM.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CTA -->
+    <footer class="bg-[#03101C] border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center reveal">
+            <h2 class="text-3xl md:text-5xl font-black text-white mb-8">Pronto para bater as metas de prospecção da <span class="text-sjBlue">Suljett</span>.</h2>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-12">
+                <a href="https://wa.me/5553999946949" target="_blank" class="bg-sjAccent hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-orange-500/50 flex items-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Vamos Conversar?
+                </a>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-gray-400 font-semibold mb-12">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-phone text-sjBlue"></i> (53) 99994-6949 / (48) 99125-4883</span>
+                <span class="hidden md:inline">|</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-envelope text-sjBlue"></i> rubem.mota@icloud.com</span>
+                <span class="hidden md:inline">|</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-car text-sjBlue"></i> Total Disp. Viagens e Mudança</span>
+            </div>
+
+            <p class="text-gray-600 text-sm">© 2026 Rubem Moreira Mota. Portfólio Executivo desenvolvido estrategicamente para a vaga na Suljett.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interatividade -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Configuração do Gráfico de Radar Interativo (Customizado para Suljett)
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const data = {
+                labels: ['Prospecção Hunter', 'Vendas B2B na Indústria', 'SPIN Selling', 'Gestão de Funil (CRM)', 'Negociação Comercial', 'Gestão de Agenda e Rotas'],
+                datasets: [{
+                    label: 'Match com a Vaga (%)',
+                    data: [100, 95, 100, 90, 95, 100],
+                    backgroundColor: 'rgba(10, 75, 143, 0.3)', /* sjBlue Transparente */
+                    borderColor: '#0A4B8F',
+                    pointBackgroundColor: '#FF6B00', /* sjAccent */
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#FF6B00',
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    borderWidth: 2,
+                }]
+            };
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.05)' },
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            pointLabels: {
+                                font: { size: window.innerWidth < 768 ? 10 : 12, family: 'Inter', weight: 'bold' },
+                                color: '#051A2E' /* sjDark */
+                            },
+                            ticks: { display: false, min: 30, max: 100 }
+                        }
+                    },
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#051A2E',
+                            titleFont: { family: 'Inter', size: 14 },
+                            bodyFont: { family: 'Inter', size: 14, weight: 'bold' },
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) { return context.raw + '% de Aderência'; }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Lógica de Scroll Reveal (Animações ao rolar a página)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Anima apenas uma vez
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => revealOnScroll.observe(el));
+
+            // 3. Efeito Navbar (Mudar cor ao rolar)
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'bg-sjDark/95');
+                    navbar.classList.remove('bg-transparent', 'border-transparent');
+                } else {
+                    // Mantém fixo com blur
+                }
+            });
+        });
+    </script>
+</body>
+</html>
